@@ -1,0 +1,196 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Reading Hobby</title>
+  <style>
+    * { box-sizing: border-box; }
+    :root {
+      --bg: #fffaf3;
+      --surface: #ffffff;
+      --ink: #2b2118;
+      --accent: #8b5e3c;
+    }
+    body {
+      margin: 0;
+      font-family: "Prompt", Tahoma, sans-serif;
+      line-height: 1.6;
+      background: var(--bg);
+      color: var(--ink);
+    }
+    header, main, footer {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+    h1, h2 { color: var(--accent); }
+    .card {
+      background: var(--surface);
+      padding: 16px;
+      border: 1px solid #e7dccd;
+      border-radius: 12px;
+    }
+    img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 12px;
+    }
+    nav {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    nav a {
+      color: var(--accent);
+      padding: 6px 14px;
+      border: 1px solid var(--accent);
+      border-radius: 999px;
+      text-decoration: none;
+    }
+    nav a:hover {
+      background: var(--accent);
+      color: var(--surface);
+    }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    @media (max-width: 600px) {
+      .cards { grid-template-columns: 1fr; }
+      nav { flex-direction: column; }
+    }
+    .btn {
+      background: var(--accent);
+      color: var(--surface);
+      border: 0;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font: inherit;
+      cursor: pointer;
+    }
+    .hidden { display: none; }
+    body.dark {
+      --bg: #1c1917;
+      --surface: #292524;
+      --ink: #f5f5f4;
+      --accent: #d6a77a;
+    }
+    #reading label { display: block; margin: 8px 0; }
+    #reading input { font: inherit; padding: 6px 10px; width: 120px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>My Reading World</h1>
+    <p>"Reading Opens the Door to a New World."</p>
+    <button id="themeBtn" class="btn">สลับโหมดสี</button>
+    <p></p>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#tips">Reading Tips</a>
+      <a href="#reading">Reading Time</a>
+      <a href="#gallery">Picture</a>
+      <a href="#faq">Q & A</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="about">
+      <h2>ทำไมถึงชอบอ่านหนังสือ</h2>
+      <p>การอ่านหนังสือเป็นงานอดิเรกที่ผมชื่นชอบ เพราะช่วยให้ได้เรียนรู้สิ่งใหม่ ๆ เพิ่มพูนความรู้และพัฒนาความคิด นอกจากนี้ยังช่วยให้ผ่อนคลายจากความเครียดและทำให้ผมได้ใช้เวลาว่างให้เกิดประโยชน์ ผมจึงพยายามหาเวลาอ่านหนังสือเป็นประจำ</p>
+    </section>
+
+    <section id="tips">
+      <h2>เคล็ดลับสำหรับการอ่านหนังสือ</h2>
+      <div class="cards">
+        <article class="card">
+          <h3>เลือกหนังสือที่สนใจ</h3>
+          <p>เริ่มจากหนังสือหรือหัวข้อที่ตัวเองชอบ จะช่วยให้สนุกกับการอ่านมากขึ้น</p>
+        </article>
+        <article class="card">
+          <h3>กำหนดเวลาอ่าน</h3>
+          <p>แบ่งเวลาอ่านหนังสือวันละ 15-30 นาที เพื่อสร้างนิสัยรักการอ่าน</p>
+        </article>
+        <article class="card">
+          <h3>จดบันทึกสิ่งที่ได้เรียนรู้</h3>
+          <p>จดใจความสำคัญหรือข้อคิดจากหนังสือ เพื่อช่วยให้จดจำเนื้อหาได้ดีขึ้น</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="reading">
+      <h2>บันทึกเวลาอ่านหนังสือ</h2>
+      <p>กรอกจำนวนเวลาที่อ่านหนังสือ แล้วกดปุ่มเพื่อดูเวลารวม</p>
+      <label>จำนวนชั่วโมง <input id="hours" type="number" min="0" placeholder="เช่น 1"></label>
+      <label>จำนวนนาที <input id="minutes" type="number" min="0" max="59" placeholder="เช่น 30"></label>
+      <button id="readingBtn" class="btn">บันทึกเวลา</button>
+      <p id="readingResult"></p>
+    </section>
+
+    <section id="gallery">
+      <h2>บรรยากาศการอ่านหนังสือ</h2>
+      <img src="books.jpg" alt="หนังสือที่จัดวางอยู่บนโต๊ะอ่านหนังสือ" width="480">
+      <p>ช่วงเวลาที่ได้อ่านหนังสืออย่างสงบ เป็นช่วงเวลาที่ช่วยให้ผมได้เรียนรู้และพัฒนาตัวเอง</p>
+    </section>
+
+    <section id="faq">
+      <h2>คำถามที่พบบ่อย</h2>
+      <h3>ถ้าไม่ชอบอ่านหนังสือควรเริ่มอย่างไร?</h3>
+      <button id="faqBtn" class="btn" aria-expanded="false">ดูคำตอบ</button>
+      <p id="faqAnswer" class="hidden">ลองเริ่มจากหนังสือที่มีเนื้อหาสั้น ๆ หรือเรื่องที่ตัวเองสนใจ ไม่จำเป็นต้องอ่านครั้งละนาน ๆ ค่อย ๆ ฝึกอ่านเป็นประจำ แล้วจะเริ่มสนุกกับการอ่านมากขึ้น</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>เศรษฐวิชญ์ จันทร์ทอง</p>
+    <p>My Reading Hobby © 2026</p>
+  </footer>
+
+  <script>
+    const faqBtn = document.querySelector("#faqBtn");
+    const faqAnswer = document.querySelector("#faqAnswer");
+
+    faqBtn.addEventListener("click", function () {
+      faqAnswer.classList.toggle("hidden");
+      const isHidden = faqAnswer.classList.contains("hidden");
+      faqBtn.textContent = isHidden ? "ดูคำตอบ" : "ซ่อนคำตอบ";
+      faqBtn.setAttribute("aria-expanded", !isHidden);
+    });
+
+    const themeBtn = document.querySelector("#themeBtn");
+
+    themeBtn.addEventListener("click", function () {
+      document.body.classList.toggle("dark");
+    });
+
+    const readingBtn = document.querySelector("#readingBtn");
+    const hoursInput = document.querySelector("#hours");
+    const minutesInput = document.querySelector("#minutes");
+    const readingResult = document.querySelector("#readingResult");
+
+    readingBtn.addEventListener("click", function () {
+      const hours = Number(hoursInput.value);
+      const minutes = Number(minutesInput.value);
+
+      if (
+        hoursInput.value === "" ||
+        minutesInput.value === "" ||
+        hours < 0 ||
+        minutes < 0 ||
+        minutes > 59
+      ) {
+        readingResult.textContent = "กรุณากรอกเวลาให้ถูกต้อง";
+        return;
+      }
+
+      readingResult.textContent =
+        "วันนี้คุณอ่านหนังสือไปทั้งหมด " +
+        hours + " ชั่วโมง " + minutes + " นาที";
+    });
+  </script>
+</body>
+</html>
+```
